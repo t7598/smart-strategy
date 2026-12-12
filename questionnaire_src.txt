@@ -1,0 +1,732 @@
+
+4. METHODOLOGY 
+4.1. Research Design and Approach
+This study adopts a design-oriented research approach combining behavioral finance, multidimensional investor profiling, and rule-based decision support. The objective is to develop a personalized investment strategy recommendation system based on investors' behavioral characteristics and investment preferences.
+The proposed methodology combines K-Means++ clustering for investor segmentation with a rule-based recommendation engine that generates categorical strategy recommendations and personalized behavioral guidance. Rather than predicting market movements or optimizing portfolio allocations, the system aims to support more structured and consistent investment decision-making through a personalized investment strategy report.
+
+4.2. Conceptual Framework 
+The proposed framework consists of four main stages: questionnaire and scoring, investor profiling, rule-based recommendation, and personalized report generation.
+The questionnaire responses are converted into seven individual dimension scores. These scores are used for two complementary purposes: identifying investor profiles through multidimensional clustering and generating personalized strategy recommendations through predefined IF–THEN rules. The final report combines the investor's profile, behavioral characteristics, strategy recommendations, and personalized warnings.
+Figure 4.1. Conceptual Framework of the Proposed System 
+
+4.3. Questionnaire Design and Measurement
+The questionnaire is designed to capture investors' behavioral characteristics and investment preferences across seven dimensions. It consists of 21 multiple-choice questions, with three questions assigned to each dimension and four response options per question.
+Each dimension represents a distinct aspect of investment behavior and contributes to investor profiling and personalized strategy recommendation.
+
+
+
+
+
+
+
+
+
+
+Dimension
+Measurement Focus
+Questions
+Risk Tolerance
+Risk–return preference and loss tolerance
+Q1–Q3
+Investment Horizon
+Holding period, liquidity needs and recovery patience
+Q4–Q6
+Investment Discipline
+Predefined exit conditions, plan consistency and monitoring
+Q7–Q9
+Portfolio Concentration Tendency
+Position concentration and diversification preferences
+Q10–Q12
+Investment Decision Basis
+Structured evaluation and external information verification
+Q13–Q15
+Capital Allocation Behavior
+Capital contributions, allocation planning and deployment
+Q16–Q18
+Market Downturn Behavior
+Responses to market declines and volatility
+Q19–Q21
+
+Table 4.1. Questionnaire Dimensions and Measurement Focus
+
+
+
+The questionnaire uses an ordinal response structure to transform qualitative behavioral characteristics into numerical indicators. It is designed as a project-specific measurement instrument informed by the literature rather than a formally validated psychometric scale. The complete questionnaire is presented in Section 5. 
+
+
+4.4. Scoring Framework
+The scoring framework converts questionnaire responses into numerical indicators representing seven distinct dimensions of investment behavior. Each response option is assigned a predefined score between 0 and 100.
+Table 4.2. Questionnaire Response Scoring
+
+
+
+
+Response Option
+Assigned Score
+A
+0
+B
+33
+C
+67
+D
+100
+
+Table 4.2. Questionnaire Response Scoring
+
+
+
+
+Each dimension score is calculated as the arithmetic mean of its three associated question scores. All questions within a dimension are equally weighted.
+
+Di=j=13sij3
+Where:
+Di: Score of dimension i
+sij: Score of question j within dimension i
+Each dimension score is subsequently classified into one of three levels using equal-interval thresholds.
+
+Score Range
+Classification
+0 ≤ Dᵢ ≤ 100/3
+Low
+100/3 < Dᵢ ≤ 200/3
+Medium
+200/3 < Dᵢ ≤ 100
+High
+
+Table 4.3. Dimension Score Classification
+
+Classification is performed using unrounded dimension scores. These thresholds are predefined methodological choices rather than empirically validated cut-off values.
+The seven dimension scores are retained independently, without calculating a weighted or aggregated overall score. Higher scores represent stronger tendencies within the corresponding dimension and do not necessarily indicate better investment behavior.
+Individual question responses are also retained to support specific recommendation rules that require information beyond the aggregated dimension scores.
+
+4.5. Survey Data Analysis Methodology
+The collected questionnaire responses will be analyzed to examine investor characteristics, identify behavioral patterns, and prepare the data for investor segmentation. The analysis consists of four main stages.
+
+Analysis Stage
+Method
+Objective
+Data Cleaning
+Response validation and completeness checks
+Identify and exclude invalid or incomplete responses
+Descriptive Statistics
+Mean, standard deviation and frequency distributions
+Examine questionnaire responses and dimension scores
+Correlation Analysis
+Spearman's rank correlation
+Identify relationships between behavioral dimensions
+Internal Consistency Analysis
+Cronbach's alpha and inter-item correlations
+Explore the consistency of questions within each dimension
+
+
+Table 4.4. Survey Data Analysis Methods 
+The resulting dataset will consist of seven numerical dimension scores for each valid respondent. These scores will serve as inputs for multidimensional investor profiling and clustering.
+The findings will be interpreted considering the sample size, sampling method, and limitations of self-reported behavioral data. Internal consistency analysis will be treated as exploratory rather than formal questionnaire validation.
+
+4.6. Investor Profiling and Clustering
+The investor profiling component adopts a multidimensional approach in which each investor is represented by seven independent dimension scores rather than a single aggregated score. This approach preserves differences in behavioral characteristics among investors with similar risk tolerance levels.
+4.6.1. Clustering Method
+K-Means clustering with K-Means++ initialization is used to identify groups of investors with similar behavioral characteristics. The seven numerical dimension scores serve as input features, without assigning additional importance weights to individual dimensions.
+Although all dimensions share a common scoring range of 0–100, the need for feature standardization will be evaluated based on their observed distributions and variability.
+4.6.2. Determination of the Number of Clusters
+The number of investor profiles is not predefined. Subject to sufficient survey data, candidate cluster numbers ranging from 2 to 7 will be evaluated using the following criteria.
+
+Evaluation Criterion
+Objective
+Elbow Method
+Identify diminishing reductions in within-cluster variation
+Silhouette Score
+Evaluate cluster cohesion and separation
+Cluster Size
+Assess the distribution of respondents across clusters
+Cluster Stability
+Examine the consistency of clustering results across different initializations
+Interpretability
+Assess whether clusters represent meaningful behavioral profiles
+
+
+Table 4.5. Cluster Evaluation Criteria
+
+4.6.3. Investor Profile Identification and Assignment
+Investor profiles will be defined and named based on their observed cluster characteristics and centroid values rather than predetermined investor categories.
+Once the clustering model is fitted, new investors will be assigned to the nearest cluster centroid using their seven dimension scores and the same preprocessing procedure.
+Cluster membership provides descriptive information about the investor's behavioral profile. However, personalized strategy recommendations are generated independently using individual dimension scores and relevant questionnaire responses.
+
+
+4.7. Rule-Based Recommendation Model
+The recommendation model generates personalized investment strategy guidance through predefined IF–THEN rules based on individual dimension scores and selected questionnaire responses.
+Rather than prescribing exact portfolio allocation percentages or numerical position limits, the model combines categorical recommendations with qualitative guidance. Each recommendation is linked to specific investor characteristics to ensure transparency and explainability.
+4.7.1. Recommendation Outputs
+The recommendation engine produces outputs across nine areas. The first three outputs are expressed through three-level categorical classifications, while the remaining six provide qualitative strategy guidance and behavioral warnings.
+
+
+Recommendation Output
+Output Format
+Total Risky Asset Exposure
+Low / Medium / High
+Lower-Risk Asset Allocation
+Low / Medium / High
+Maximum Single Position Size
+Small / Moderate / Large
+Portfolio Diversification
+Qualitative guidance
+Cash Reserve
+Qualitative guidance
+Capital Deployment Strategy
+Qualitative guidance
+Exit Strategy
+Qualitative guidance
+Market Downturn Strategy
+Qualitative guidance
+Personalized Behavioral Warnings
+Qualitative warnings
+
+Table 4.6. Recommendation Model Outputs
+
+Each categorical recommendation is accompanied by an explanation of the underlying decision logic. Qualitative recommendations address specific behavioral tendencies, investment preferences, and potential inconsistencies identified through the questionnaire.
+All recommendations are integrated into the final personalized investment strategy report.
+
+
+4.7.2. Dimension–Output Mapping
+Each behavioral dimension contributes to different recommendation outputs according to its relevance to investment strategy and risk management. The model distinguishes between primary and supporting influences rather than assigning numerical weights to the dimensions.
+
+Dimension
+Primary Influence
+Supporting Influence
+Risk Tolerance
+Risky asset exposure, lower-risk allocation, position size
+Diversification, cash reserve, capital deployment, exit strategy, market downturn strategy
+Investment Horizon
+Cash reserve, exit strategy, market downturn strategy
+Risky asset exposure, lower-risk allocation, capital deployment
+Investment Discipline
+Risky asset exposure, lower-risk allocation, position size, capital deployment, exit strategy, market downturn strategy
+Diversification, cash reserve
+Portfolio Concentration Tendency
+Diversification
+Position size, market downturn strategy
+Investment Decision Basis
+Position size, capital deployment, exit strategy, market downturn strategy
+Risky asset exposure, lower-risk allocation, diversification
+Capital Allocation Behavior
+Cash reserve, capital deployment, market downturn strategy
+Risky asset exposure, lower-risk allocation, position size, diversification
+Market Downturn Behavior
+Capital deployment, exit strategy, market downturn strategy
+Risky asset exposure, lower-risk allocation, positionsize, diversification,cash reserve 
+
+Table 4.7. Dimension–Output Mapping 
+
+All seven dimensions may contribute to personalized behavioral warnings, either individually or through interactions with other dimensions.
+A primary or supporting influence does not necessarily result in a change in the categorical recommendation level. The final recommendation is determined by the applicable decision rules and dimension interactions.
+4.7.3. Dimension Interaction Logic
+The recommendation model considers interactions between behavioral dimensions rather than evaluating each dimension in isolation. Risk Tolerance establishes the initial level of risky asset exposure and position size, while other dimensions may introduce additional restrictions or qualitative guidance.
+Dimension
+Decision Principle
+Risk Tolerance
+Establishes the initial risk and position size limits. Other dimensions cannot increase these limits.
+Investment Horizon
+A short investment horizon alone does not reduce risk exposure or position size. Near-term liquidity needs are evaluated separately.
+Investment Discipline
+Low discipline may reduce risk exposure and position size due to insufficient planning, monitoring, and exit conditions.
+Portfolio Concentration Tendency
+Primarily influences diversification guidance and behavioral warnings rather than directly changing categorical recommendations.
+Investment Decision Basis
+Low decision-making structure reduces position size and may further restrict risk exposure when combined with low investment discipline.
+Capital Allocation Behavior
+Influences cash reserve and capital deployment strategies without overriding established risk limits.
+Market Downturn Behavior
+Is evaluated alongside investment discipline, decision-making structure, and available capital rather than independently determining risk limits.
+
+Table 4.8. Dimension Interaction Principles
+The model distinguishes between two types of interactions: categorical interactions that modify recommendation levels and qualitative interactions that generate strategy guidance and behavioral warnings.
+During market downturns, a price decline alone is not considered a sufficient reason to buy or sell an investment. Recommendations emphasize reassessing the original investment rationale while respecting predefined risk limits, liquidity needs, and exit conditions.
+
+4.7.4. Categorical Decision Logic
+The categorical decision process begins by establishing baseline recommendation levels according to the investor's Risk Tolerance classification.
+
+
+Risk Tolerance
+Total Risky Asset Exposure
+Lower-Risk Asset Allocation
+Maximum Single Position Size
+Low
+Low
+High
+Small
+Medium
+Medium
+Medium
+Moderate
+High
+High
+Low
+Large
+
+
+Table 4.9. Baseline Categorical Recommendations
+These baseline levels establish the upper limits for risky asset exposure and position size. Additional decision rules may reduce these levels based on investment discipline, investment decision basis, and near-term liquidity needs.
+The adjustment mechanism follows three fundamental principles:
+Risky asset exposure and position size cannot exceed their baseline levels.
+Downward adjustments cannot reduce recommendations below the lowest available category.
+Lower-risk asset allocation is determined inversely to the final risky asset exposure level.
+The categorical levels represent relative investment strategy guidance rather than predefined portfolio percentages or mathematically optimized allocation ratios.
+
+4.7.5. IF–THEN Rule Definition
+The recommendation engine applies predefined IF–THEN rules to transform investor characteristics into personalized strategy recommendations. These rules are divided into three groups: asset allocation, position sizing, and qualitative strategy rules.
+4.7.5.1. Asset Allocation Rules
+Risky asset exposure is initially determined by Risk Tolerance and subsequently adjusted according to investment discipline, decision-making characteristics, and liquidity needs.
+
+IF Condition
+THEN Recommendation
+Investment Discipline = Low
+Reduce baseline risky asset exposure by one level.
+Investment Discipline = Low AND Investment Decision Basis = Low
+Restrict risky asset exposure to Low.
+Near-term liquidity needs (Q5)
+Prioritize liquidity and restrict risky asset exposure.
+Investment Decision Basis = Low alone
+Maintain the existing exposure level.
+Short Investment Horizon alone
+Maintain the existing exposure level.
+High Portfolio Concentration Tendency, irregular capital contributions, or high Market Downturn Behavior alone
+Maintain the existing exposure level and provide relevant qualitative guidance.
+
+Table 4.10. Asset Allocation Rules
+
+When no specific qualitative rule is triggered, neutral strategy guidance consistent with the investor's characteristics will be provided. 
+
+4.7.5.2. Position Sizing Rules
+Position size recommendations are adjusted according to the investor's ability to manage investments systematically and evaluate investment opportunities.
+
+IF Condition
+THEN Recommendation
+Investment Discipline = Low
+Reduce baseline position size by one level.
+Investment Decision Basis = Low
+Reduce baseline position size by one level.
+Investment Discipline = Low AND Investment Decision Basis = Low
+Restrict maximum position size to Small.
+Investment Discipline or Investment Decision Basis = Medium or High
+Apply no additional reduction attributable to that dimension.
+Short Investment Horizon, high Portfolio Concentration Tendency, irregular capital contributions, or high Market Downturn Behavior alone
+Maintain the existing position size category and provide relevant qualitative guidance.
+
+Table 4.11. Position Sizing Rules
+The Large position size category represents a relatively higher position size allowance within the framework and does not imply unlimited or risk-free concentration. 
+
+4.7.5.3. Qualitative Strategy Rules
+Qualitative rules generate personalized guidance regarding diversification, cash reserves, capital deployment, exit strategies, and behavior during market downturns. Unlike categorical rules, these outputs do not prescribe numerical allocation limits.
+
+Recommendation Area
+IF Condition
+THEN Recommendation
+Diversification
+High Portfolio Concentration Tendency
+Encourage diversification across different investments and sectors.
+Diversification
+High concentration tendency combined with low Risk Tolerance or low Investment Decision Basis
+Highlight concentration risks and inconsistencies with investor characteristics.
+Diversification
+Low Portfolio Concentration Tendency
+Encourage continued diversification while considering correlated asset risks.
+Cash Reserve
+Irregular capital contributions (Q16)
+Maintain a cash reserve to preserve financial flexibility.
+Cash Reserve
+Near-term liquidity needs (Q5)
+Keep capital required in the near future sufficiently liquid.
+Cash Reserve
+Irregular contributions AND high Market Downturn Behavior
+Avoid exhausting cash reserves during market declines.
+Capital Deployment
+Low Investment Discipline
+Encourage planned and gradual capital deployment.
+Capital Deployment
+Low Investment Decision Basis
+Evaluate investment opportunities before committing capital.
+Capital Deployment
+Irregular contributions (Q16) AND rapid deployment preference (Q18)
+Avoid committing all available capital immediately.
+Capital Deployment
+High Investment Discipline AND high Investment Decision Basis
+Allow greater deployment flexibility within established risk limits.
+Exit Strategy
+Low Investment Discipline or low Investment Decision Basis
+Define exit conditions and circumstances that invalidate the investment rationale.
+Exit Strategy
+Low Risk Tolerance
+Establish acceptable loss conditions before investing.
+Exit Strategy
+Short Investment Horizon
+Define exit conditions consistent with the intended holding period.
+Exit Strategy
+Long Investment Horizon
+Distinguish temporary price declines from deterioration in the original investment rationale.
+Market Downturn Strategy
+High Market Downturn Behavior AND low Investment Discipline or low Investment Decision Basis
+Avoid unplanned capital additions and decisions based solely on falling prices.
+Market Downturn Strategy
+High Market Downturn Behavior AND high Investment Discipline AND high Investment Decision Basis
+Consider controlled capital additions if the investment rationale remains valid and risk limits are respected.
+Market Downturn Strategy
+Low Market Downturn Behavior AND long Investment Horizon
+Reassess the causes of market declines before making reactive decisions.
+
+Table 4.12. Qualitative Strategy Rules
+
+When no specific qualitative rule is triggered, neutral strategy guidance consistent with the investor's characteristics will be provided. 
+4.7.6. Behavioral Warning Rules
+In addition to strategy recommendations, the model generates personalized behavioral warnings to identify potential risks and inconsistencies between investors' preferences and behavioral tendencies. These warnings are triggered by specific combinations of dimension classifications and selected questionnaire responses.
+
+Rule
+IF Condition
+THEN Behavioral Warning
+W1
+High Risk Tolerance AND low Investment Discipline
+High risk exposure without sufficient investment discipline may lead to uncontrolled losses.
+W2
+Low Risk Tolerance AND high Portfolio Concentration Tendency
+Concentrated positions may conflict with the investor's risk tolerance.
+W3
+High Portfolio Concentration Tendency AND low Investment Decision Basis
+Large positions without structured evaluation may increase concentration risk.
+W4
+Long Investment Horizon AND low Investment Discipline
+Long-term investing should not replace systematic monitoring and predefined exit conditions.
+W5
+High Market Downturn Behavior AND low Investment Decision Basis
+Declining prices should not automatically be
+
+Table 4.13. Behavioral Warning Rules
+
+Behavioral warnings complement the strategy recommendations without independently modifying categorical recommendation levels. Multiple warnings may be generated for the same investor, while overlapping messages are consolidated to avoid repetition. 
+
+4.7.7. Conflict Resolution
+Since multiple decision rules may be triggered simultaneously, the recommendation engine applies a hierarchical conflict resolution mechanism to ensure consistent recommendations.
+The following principles are applied:
+Liquidity Priority: Near-term liquidity requirements take priority over risk-taking preferences.
+Risk Tolerance Constraint: Risky asset exposure and position size cannot exceed the baseline levels established by Risk Tolerance.
+Most Restrictive Rule: When multiple categorical rules apply, the most restrictive recommendation is selected.
+No Duplicate Adjustments: The same behavioral condition is not penalized multiple times.
+Recommendation Consistency: Qualitative guidance must remain consistent with the final categorical recommendations.
+Warning Consolidation: Overlapping behavioral warnings are combined to avoid repetitive messages.
+This mechanism ensures that the final recommendations are internally consistent, transparent, and traceable to the underlying decision rules.
+
+5. QUESTIONNAIRE DESIGN
+The questionnaire was developed with reference to the existing literature on behavioral finance, investor risk profiling, portfolio management, and investment decision-making. The behavioral dimensions and their corresponding sub-themes were informed by relevant theoretical concepts, while the individual questions and response options were specifically designed for the objectives of this study rather than directly adopted from existing questionnaires.
+The questionnaire consists of 21 multiple-choice questions organized across seven behavioral dimensions, with three questions per dimension and four response options per question. It serves as a literature-informed, project-specific measurement instrument rather than a formally validated psychometric scale.
+
+5.1. Risk Tolerance
+This dimension measures investors' willingness to accept financial risk, tolerance for temporary losses, and risk–return preferences.
+Q1. How willing are you to accept financial risk in exchange for potentially higher returns?
+A) I strongly prefer protecting my capital, even if this means very low potential returns.
+B) I am willing to accept a small amount of risk for somewhat higher potential returns.
+C) I am willing to accept considerable risk for higher potential returns.
+D) I am willing to accept substantial risk in pursuit of significantly higher potential returns.
+Q2. What level of temporary portfolio loss would you generally be comfortable tolerating without changing your investment strategy?
+A) Less than 5%
+B) 5–10%
+C) 10–20%
+D) More than 20%
+Q3. Which of the following investment approaches would you generally feel most comfortable with?
+A) Low return potential with very limited fluctuations in value
+B) Moderate return potential with relatively small fluctuations
+C) Higher return potential with noticeable fluctuations in value
+D) Very high return potential despite the possibility of substantial fluctuations
+5.2. Investment Horizon
+This dimension examines investors' intended holding periods, liquidity needs, and willingness to wait for investment recovery.
+Q4. What is your typical intended holding period when you make an investment?
+A) Less than 1 year
+B) 1–3 years
+C) 3–5 years
+D) More than 5 years
+Q5. How soon are you likely to need a significant portion of the money currently allocated to investments?
+A) Within the next year
+B) Within 1–3 years
+C) Within 3–5 years
+D) I am unlikely to need it for more than 5 years
+Q6. If an investment remained below your purchase price but your original reasons for investing had not changed, how long would you generally be willing to wait for it to recover?
+A) A few months at most
+B) Up to approximately one year
+C) One to three years
+D) More than three years
+5.3. Investment Discipline
+This dimension evaluates investors' exit planning, adherence to investment plans, and systematic monitoring practices.
+Q7. Before entering an investment, how often do you define conditions under which you would exit the position?
+A) Never
+B) Occasionally
+C) Usually
+D) Always
+Q8. When markets become highly volatile, how closely do you generally follow your original investment plan?
+A) I usually abandon the original plan and make a new decision based on current market movements.
+B) I frequently make significant changes to my original plan.
+C) I may make minor adjustments but generally remain close to my original plan.
+D) I follow my original plan unless the underlying reasons for the investment have materially changed.
+Q9. How systematically do you review your investments after purchasing them?
+A) I mainly review them when prices move significantly or something catches my attention.
+B) I review them occasionally without a predefined process.
+C) I review them periodically using several consistent criteria.
+D) I review them according to a predefined schedule and clearly defined investment criteria.
+5.4. Portfolio Concentration Tendency
+This dimension measures investors' preferences regarding individual position sizes, capital concentration, and portfolio diversification.
+Q10. Approximately what percentage of your portfolio would you typically allow your largest single investment to represent?
+A) 10% or less
+B) 11–20%
+C) 21–35%
+D) More than 35%
+Q11. If you had very high confidence in a particular investment, what is the maximum percentage of your portfolio you would feel comfortable allocating to it?
+A) 10% or less
+B) 11–20%
+C) 21–35%
+D) More than 35%
+Q12. Assuming you had enough capital to diversify, approximately how many different investments would you prefer to hold?
+A) More than 15
+B) 8–15
+C) 4–7
+D) 1–3
+5.5. Investment Decision Basis
+This dimension examines the structure and consistency of investment evaluation processes and the verification of externally obtained investment information.
+Q13. How structured is your process before deciding to make an investment?
+A) I generally invest based on intuition, excitement, or an idea that catches my attention.
+B) I usually consider one main piece of information before deciding.
+C) I compare several relevant factors before deciding.
+D) I use predefined criteria and evaluate multiple sources before deciding.
+Q14. If you hear about an attractive investment opportunity from social media, a friend, or another external source, what would you most likely do?
+A) Invest mainly on the basis of the recommendation.
+B) Do a quick check and invest if the opportunity still seems attractive.
+C) Verify the idea using at least one independent source before deciding.
+D) Conduct my own analysis and compare several independent sources before deciding.
+Q15. Before making a final investment decision, how consistently do you evaluate the investment using a predefined process?
+A) I do not usually follow a predefined evaluation process.
+B) I follow a basic process, but it changes considerably from one investment to another.
+C) I usually follow a consistent evaluation process across most investments.
+D) I consistently follow a predefined evaluation process before making investment decisions.
+5.6. Capital Allocation Behavior
+This dimension evaluates capital contribution frequency, allocation planning, and preferences regarding the speed of capital deployment.
+Q16. How regularly do you add new capital to your investment portfolio?
+A) I rarely or never add new capital.
+B) I add capital irregularly whenever funds happen to be available.
+C) I add capital periodically, although not according to a strict schedule.
+D) I contribute a predefined amount according to a regular schedule.
+Q17. Before receiving new money to invest, how clearly do you usually know how that capital will be allocated?
+A) I normally decide what to do only after the money becomes available.
+B) I have a general idea but usually make the final decision based on current market conditions.
+C) I usually have a planned allocation approach but may adjust it depending on circumstances.
+D) I generally follow a predefined capital allocation strategy.
+Q18. When you have new capital available for investment, how quickly do you typically prefer to allocate it?
+A) I prefer to keep most of it uninvested for an extended period.
+B) I prefer to invest it gradually over several months.
+C) I prefer to invest it in a few stages over a relatively short period.
+D) I prefer to invest most or all of it shortly after the capital becomes available.
+5.7. Market Downturn Behavior
+This dimension measures investors' behavioral responses to broad market declines, individual investment losses, and periods of heightened market volatility.
+Q19. If the overall market declined by approximately 20% within a short period, what would you most likely do?
+A) Sell a significant portion of my investments to avoid further losses.
+B) Reduce some of my market exposure.
+C) Hold my existing investments without making major changes.
+D) Invest additional capital at the lower prices.
+Q20. If one of your investments declined by approximately 15% but the original reasons for owning it had not changed, what would you most likely do?
+A) Sell the entire position.
+B) Reduce the size of the position.
+C) Hold the position and continue monitoring it.
+D) Consider increasing the position at the lower price.
+Q21. During a period of unusually high market volatility, how would you most likely change your investment activity?
+A) Significantly reduce my investments and move toward cash.
+B) Avoid making new investments until conditions become more stable.
+C) Continue following my existing investment plan.
+D) Continue investing and actively consider opportunities created by lower prices.
+
+
+
+
+
+
+7. SYSTEM & PROTOTYPE
+7.1. System Architecture
+The proposed system is designed as a modular Python-based decision support prototype. Its architecture separates questionnaire processing, investor profiling, recommendation generation, and conflict resolution into distinct components.
+The modular structure allows the scoring framework and recommendation engine to operate independently of the clustering model. This enables the development and testing of individual components before their integration into the complete system.
+The prototype processes questionnaire responses and generates structured outputs containing dimension scores, investor profile information, personalized strategy recommendations, and behavioral warnings.
+
+
+7.2. Scoring Module
+The scoring module converts the 21 questionnaire responses into seven numerical dimension scores using Python. Each response is mapped to its corresponding numerical value (0, 33, 67, or 100).
+The module performs four main operations:
+Validation of questionnaire responses.
+Calculation of individual dimension scores.
+Classification of dimension scores into Low, Medium, and High levels.
+Retention of individual questionnaire responses for question-specific recommendation rules.
+The resulting scores and classifications serve as inputs for the investor profiling module and the recommendation engine.
+
+7.3. Investor Profiling Module 
+
+
+
+7.4. Recommendation Engine
+The recommendation engine is designed to implement the IF–THEN decision rules defined in the methodology using Python. It processes the seven dimension classifications and selected individual questionnaire responses to generate personalized investment strategy guidance.
+The engine consists of three main components:
+Categorical Recommendation Generation: Determines risky asset exposure, lower-risk asset allocation, and maximum single position size.
+Qualitative Strategy Generation: Produces guidance regarding diversification, cash reserves, capital deployment, exit strategies, and market downturn behavior.
+Behavioral Warning Generation: Identifies potential behavioral risks and inconsistencies through predefined warning rules.
+Each generated recommendation is associated with its triggering conditions to ensure transparency and traceability. The engine operates independently of investor clustering results.
+
+
+7.5. Conflict Resolution Module
+The conflict resolution module is designed to manage situations in which multiple decision rules are triggered simultaneously. It evaluates applicable rules according to predefined priorities and selects the most restrictive categorical recommendation where necessary.
+The module also prevents duplicate adjustments, ensures consistency between categorical and qualitative recommendations, and consolidates overlapping behavioral warnings.
+Each adjustment is associated with its underlying rule to maintain transparency and traceability throughout the recommendation process.
+
+
+7.6. System Integration
+The system integration stage combines the scoring, investor profiling, recommendation, and conflict resolution modules into a unified Python-based workflow.
+The system is designed to process questionnaire responses and generate a structured output containing seven dimension scores, investor profile information, personalized strategy recommendations, and behavioral warnings.
+The recommendation engine can operate independently of the investor profiling module, allowing strategy recommendations to be generated even when clustering results are unavailable.
+The integrated output will serve as the basis for automated personalized report generation in the final development phase.
+
+
+7.7. Sample System Output
+To demonstrate the functionality of the proposed system, a sample investor scenario will be processed through the Python prototype. The resulting output will include dimension scores, categorical strategy recommendations, qualitative guidance, and personalized behavioral warnings.
+This example will illustrate how questionnaire responses are transformed into personalized investment strategy recommendations through the integrated system.
+
+10. FEASIBILITY ANALYSIS
+10.1. Technical Feasibility
+The proposed system is designed to be developed using Python and open-source libraries such as Pandas, NumPy, and Scikit-learn. These tools provide the necessary capabilities for questionnaire processing, numerical scoring, investor clustering, and rule-based recommendation generation.
+The system does not require live financial market data, brokerage integration, or specialized computing infrastructure. Its modular architecture enables individual components to be developed, tested, and maintained independently.
+The computational requirements are relatively low, allowing the proposed prototype to operate on standard personal computers. Therefore, the system is considered technically feasible within the available project resources, subject to implementation and testing
+
+
+10.2. Operational Feasibility
+The proposed system is designed to operate through a structured questionnaire and an automated recommendation process, minimizing the need for manual intervention. Users are not required to have advanced financial or technical knowledge to complete the questionnaire and interpret the personalized recommendations.
+The modular system architecture facilitates maintenance and future improvements. Individual decision rules, scoring procedures, and report components can be updated without redesigning the entire system.
+Operational requirements primarily involve maintaining the questionnaire, monitoring recommendation consistency, and periodically reviewing the decision rules. Since the system does not execute financial transactions or require continuous market monitoring, its operational complexity is relatively low.
+Therefore, the proposed system is considered operationally feasible within the intended project scope.
+
+
+10.3. Legal Feasibility 
+The proposed system is designed as a market-independent educational decision support tool rather than a licensed investment advisory service. It does not recommend specific financial instruments, execute transactions, or manage investment portfolios. Instead, it provides behavioral assessments and personalized strategy-level guidance.
+Regulatory requirements for investment advisory services differ across jurisdictions. Relevant frameworks include the Capital Markets Board (SPK) regulations in Türkiye, MiFID II in the European Union, and the Investment Advisers Act of 1940 in the United States. Although the proposed system does not provide instrument-specific recommendations, its personalized outputs may require further regulatory assessment before commercial deployment.
+Data protection is another important legal consideration. Questionnaire responses should be processed in accordance with applicable privacy regulations, including the Personal Data Protection Law (KVKK) in Türkiye and the General Data Protection Regulation (GDPR) in the European Union, where applicable. Data collection should be limited to necessary information, and participant confidentiality should be protected.
+Within its academic research scope, the proposed system is designed to minimize regulatory and data protection risks. Any future commercial implementation would require a jurisdiction-specific legal assessment.
+
+10.4. Economic Feasibility
+The economic feasibility of the proposed system is evaluated by considering its development costs, operational expenses, and potential revenue opportunities. As a software-based decision support system, the project requires relatively limited physical infrastructure and initial capital investment.
+The economic assessment distinguishes between the academic prototype and potential future commercial implementation.
+10.4.1. Cost Analysis
+The academic prototype is designed to utilize open-source software and existing computing resources, minimizing additional development expenses. Potential commercial implementation, however, would introduce further development, operational, and regulatory costs.
+
+Cost Component
+Academic Prototype
+Potential Commercial System
+Software Licenses
+No additional cost expected
+Limited
+Hardware
+Existing personal computers
+Additional infrastructure if required
+Software Development
+Project team effort
+Professional development costs
+Server and Hosting
+Local execution
+Recurring hosting expenses
+Maintenance
+Project team effort
+Recurring maintenance costs
+Legal and Compliance
+Academic research requirements
+Legal assessment and regulatory compliance
+Marketing
+Not required
+Customer acquisition expenses
+
+Table 10.1. Expected Cost Components
+
+The academic prototype is expected to require limited direct financial expenditure, although development time and human effort represent indirect costs. 
+
+10.4.2. Potential Revenue Model
+Although the proposed system is currently developed as an academic project, several potential revenue models could be considered for future commercialization.
+
+Revenue Model
+Description
+Pay-per-Report
+Users pay a one-time fee to receive a personalized investment strategy report.
+Subscription Model
+Users pay a recurring fee for updated behavioral assessments and strategy recommendations.
+Freemium Model
+Basic assessments are provided free of charge, while detailed personalized reports are offered as premium services.
+B2B Licensing
+The system is licensed to financial institutions or investment education platforms.
+
+Table 10.2. Potential Revenue Models
+
+10.4.3. NPV and Scenario Analysis
+To explore the potential economic viability of future commercialization, an illustrative three-year financial analysis is conducted using the pay-per-report revenue model.
+Three scenarios are considered to evaluate the impact of different levels of customer demand on the financial performance of the proposed system. All financial assumptions are hypothetical and do not represent validated market forecasts or actual project expenditures. Monetary values are expressed in currency units (CU), as no specific geographical market has been selected.
+
+
+
+Parameter
+Assumed Value
+Initial Development Investment
+3,000 CU
+Annual Fixed Operating Costs
+1,000 CU
+Revenue per Report
+10 CU
+Variable Cost per Report
+2 CU
+Analysis Period
+3 Years
+Discount Rate
+10%
+
+
+Table 10.3. Financial Model Assumptions
+
+The Net Present Value (NPV) is calculated using the following formula:
+
+NPV=-I0+t=13CFt(1+r)t
+Where:
+I0: Initial investment
+CFt: Net cash flow in year t
+r: Discount rate
+
+
+
+
+Parameter
+Worst Scenario
+Base Scenario
+Best Scenario
+Reports Sold – Year 1
+100
+250
+400
+Reports Sold – Year 2
+150
+350
+600
+Reports Sold – Year 3
+200
+450
+800
+Net Cash Flow – Year 1
+−200
+1,000
+2,200
+Net Cash Flow – Year 2
+200
+1,800
+3,800
+Net Cash Flow – Year 3
+600
+2,600
+5,400
+NPV (CU)
+−2,565.74
+1,350.11
+6,197.60
+
+Table 10.4. Scenario-Based Financial Analysis
+The illustrative results indicate that economic viability is sensitive to customer demand. While the base and best scenarios generate positive NPV values, the worst scenario results in a negative NPV. Therefore, potential commercialization would require further market research, cost estimation, and pricing validation before an investment decision could be made. 
